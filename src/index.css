@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0D0D10;
+  --color-plinth: #141419;
+  --color-vitrine: #1B1B22;
+  --color-alabaster: #F5F3F8;
+  --color-stone-muted: #A6A1B2;
+  --color-moon-purple: #7D00FF;
+  --color-moon-lilac: #D8C8FF;
+  --color-moon-violet: #D8B3FF;
+  --color-brass: #C69C53;
+  --color-terracotta: #E0675A;
+  --color-sage: #49A87E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0D0D10;
+    color: #F5F3F8;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D8C8FF;
+    outline-offset: 3px;
+  }
+}
+
+.museum-spotlight {
+  background: radial-gradient(
+    ellipse 70% 48% at 50% 0%,
+    rgba(125, 0, 255, 0.12) 0%,
+    rgba(216, 200, 255, 0.04) 42%,
+    transparent 76%
+  );
+}
+
+.moonpay-spotlight {
+  background: radial-gradient(
+    ellipse 78% 55% at 50% 0%,
+    rgba(125, 0, 255, 0.2) 0%,
+    rgba(216, 200, 255, 0.07) 44%,
+    transparent 78%
+  );
+}
+
+.museum-card-glow {
+  box-shadow: 0 0 0 1px rgba(216, 200, 255, 0.14), 0 24px 60px -20px rgba(125, 0, 255, 0.22);
+}
+
+@keyframes museumReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-museum-reveal {
+  animation: museumReveal 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes guidedTargetPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(216, 200, 255, 0.65), 0 0 0 0 rgba(125, 0, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(216, 200, 255, 0.9), 0 0 24px 2px rgba(125, 0, 255, 0.35);
+  }
+}
+
+.guided-target-highlight {
+  animation: guidedTargetPulse 2s ease-in-out infinite;
+}
+
+@keyframes celebrateSpark {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.6);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-72px) scale(1.1);
+  }
+}
+
+.celebrate-particle {
+  animation: celebrateSpark 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.cue-focus-panel {
+  transition:
+    border-color 360ms ease,
+    box-shadow 420ms ease,
+    background-color 360ms ease,
+    opacity 320ms ease;
+}
+
+.cue-focus-active {
+  border-color: rgba(216, 200, 255, 0.65) !important;
+  box-shadow: 0 0 0 1px rgba(216, 200, 255, 0.35), 0 14px 36px -16px rgba(125, 0, 255, 0.5);
+}
+
+.cue-focus-muted {
+  opacity: 0.78;
+}
+
+.cue-animation-paused *,
+.cue-animation-paused {
+  animation-play-state: paused !important;
+  transition-duration: 0ms !important;
+}
+
+.celebration-halo {
+  background: radial-gradient(
+    circle at 50% 34%,
+    rgba(125, 0, 255, 0.28) 0%,
+    rgba(216, 200, 255, 0.12) 34%,
+    transparent 68%
+  );
+}
+
+@keyframes portalDoorLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-102%);
+  }
+}
+
+@keyframes portalDoorRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(102%);
+  }
+}
+
+@keyframes portalLightReveal {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.35);
+  }
+}
+
+.portal-door-left {
+  animation: portalDoorLeft 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.portal-door-right {
+  animation: portalDoorRight 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.portal-light-reveal {
+  animation: portalLightReveal 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

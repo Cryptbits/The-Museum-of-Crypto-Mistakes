@@ -1,0 +1,8 @@
+{
+  "name": "The Museum of Crypto Mistakes",
+  "description": "An interactive digital exhibition exploring fictional cryptocurrency security incidents, deceptive practices, and foundational blockchain lessons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
