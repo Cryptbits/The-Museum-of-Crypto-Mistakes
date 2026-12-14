@@ -18,6 +18,40 @@ An interactive, guided digital museum built with React, TypeScript, Vite, and Ta
 4. **Collectible Visitor Card**: Celebration sequence, personalized keepsake card with PNG canvas export, share options, and local visit progress saved in `localStorage`.
 5. **Curator's Notes & Sources**: Primary educational references from Ethereum.org, MetaMask Support, and MoonPay documentation.
 
+## Local Development
+
+**Prerequisites:** Node.js 20.19+ (or 22.12+) and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser. No API keys, database, or backend server are required.
+
+## Testing & Production Build
+
+```bash
+# Run unit tests for museum progression, allowance calculations, and address diffing
+npm test
+
+# Type-check with TypeScript
+npm run lint
+
+# Build static production bundle into dist/
+npm run build
+
+# Preview production bundle locally
+npm run preview
+```
+
+## Static Deployment
+
+This project builds to a self-contained static bundle in `dist/` (all gallery artwork in `src/assets/images/` is copied automatically into `dist/src/assets/images/` during `vite build`).
+
+- **Vercel / Netlify / Cloudflare Pages**: Set build command to `npm run build` and output directory to `dist`. No environment variables are required.
+- **GitHub Pages (root custom domain or root path)**: Publish the generated `dist/` folder as static assets. If deploying under a subpath (such as `/<repo-name>/`), configure `base` in `vite.config.ts` before building.
+
 ## Educational Notice
 
 All exhibits, personas, sample wallet addresses, balances, quotes, and purchase stages inside this experience are strictly educational simulations. The application does not connect to live blockchains, collect identity documents or payment credentials, or execute real transactions. Availability of payment options, supported assets, and verification requirements in real-world products varies by region, eligibility, and flow.
